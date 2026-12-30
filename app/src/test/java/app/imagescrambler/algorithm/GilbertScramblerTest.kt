@@ -17,7 +17,7 @@ class GilbertScramblerTest {
 
     @Test fun scrambleThenUnscrambleIsLossless() {
         for ((w, h) in listOf(1 to 1, 2 to 7, 7 to 2, 3 to 5, 32 to 21)) {
-            val input = IntArray(w * h) { i -> (i * 7919) xor 0xFF00AA55 }
+            val input = IntArray(w * h) { i -> (i * 7919) xor 0xFF00AA55.toInt() }
             val scrambled = GilbertScrambler.transformPixels(input, w, h, true)
             val restored = GilbertScrambler.transformPixels(scrambled, w, h, false)
             assertArrayEquals(input, restored)
